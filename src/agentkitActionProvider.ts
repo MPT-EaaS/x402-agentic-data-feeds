@@ -15,7 +15,7 @@ export class PaperTrailEaasActionProvider extends ActionProvider<EvmWalletProvid
 
   @CreateAction({
     name: "get_oracle_arb_sniper",
-    description: "Fetches live Polymarket UMA dispute window and post-settlement arbitrage opportunities via x402 ($0.010 USDC on Base).",
+    description: "Fetches live Polymarket UMA dispute window and post-settlement arbitrage opportunities via x402 ($0.005 USDC on Base).",
     schema: z.object({})
   })
   async getOracleArbSniper(_wallet: EvmWalletProvider, _args: Record<string, unknown>): Promise<string> {
@@ -32,7 +32,7 @@ export class PaperTrailEaasActionProvider extends ActionProvider<EvmWalletProvid
 
   @CreateAction({
     name: "get_weather_consensus",
-    description: "Fetches numerical weather prediction ensemble (ECMWF, GFS) and calibrated NO-bracket edge on Polymarket ($0.010 USDC on Base).",
+    description: "Fetches numerical weather prediction ensemble (ECMWF, GFS) and calibrated NO-bracket edge on Polymarket ($0.005 USDC on Base).",
     schema: z.object({})
   })
   async getWeatherConsensus(_wallet: EvmWalletProvider, _args: Record<string, unknown>): Promise<string> {
@@ -49,7 +49,7 @@ export class PaperTrailEaasActionProvider extends ActionProvider<EvmWalletProvid
 
   @CreateAction({
     name: "get_breaking_resolution",
-    description: "Queries official breaking resolution feed (AP, NOAA, BLS) for fast discount settlement harvesting ($0.005 USDC on Base).",
+    description: "Queries official breaking resolution feed (AP, NOAA, BLS) for fast discount settlement harvesting ($0.002 USDC on Base).",
     schema: z.object({})
   })
   async getBreakingResolution(_wallet: EvmWalletProvider, _args: Record<string, unknown>): Promise<string> {
