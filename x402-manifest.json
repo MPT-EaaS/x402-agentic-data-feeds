@@ -8,8 +8,36 @@
   },
   "resources": [
     {
-      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-oracle-arb-sniper",
-      "description": "Live UMA oracle dispute window & post-settlement gap sweeper. Emits verified winner conditionId, currentAsk and arbYieldPercent for risk-free Polymarket resolution harvesting.",
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-kalshi-spread",
+      "description": "Cross-venue arbitrage scanner comparing Polymarket and Kalshi orderbooks with executable FOK taker instructions.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "25000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-whale-flow",
+      "description": "Real-time Polymarket whale flow and smart-money tracker. Monitors large trades (>= $5,000) and orderbook fills.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "15000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/delta-neutral-basis-scanner",
+      "description": "Delta-neutral basis & cash-and-carry scanner. Analyzes Hyperliquid perps funding rates vs spot lending yields.",
       "type": "http",
       "accepts": [
         {
@@ -22,50 +50,8 @@
       ]
     },
     {
-      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-weather-consensus",
-      "description": "Realtime meteorological consensus & Polymarket weather bracket pricer: queries live GFS/Open-Meteo forecasts for Seoul, Madrid, London, NYC to identify >99% probability NO brackets for risk-free velocity.",
-      "type": "http",
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
-          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
-          "amount": "10000"
-        }
-      ]
-    },
-    {
-      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-breaking-resolution-feed",
-      "description": "Real-time official breaking resolution feed for Polymarket: returns verified outcome, authoritative source, settlement timestamp, and confidence score for fast settlement harvesting.",
-      "type": "http",
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
-          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
-          "amount": "5000"
-        }
-      ]
-    },
-    {
-      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-foko-calldata-builder",
-      "description": "Turnkey Polymarket CLOB FOK (Fill-Or-Kill) order calldata builder. Pre-calculates exact shares, worst-case slippage thresholds, expiration timestamps, and ready-to-sign EIP-712 order structures.",
-      "type": "http",
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
-          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
-          "amount": "5000"
-        }
-      ]
-    },
-    {
-      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/eaas-batch-pricer",
-      "description": "Multi-Market Batch Execution & Slippage Pricer: calculates unified VWAP fill prices, orderbook depth and slippage for up to 10 prediction markets in 1 call.",
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-settlement-lag-sniper",
+      "description": "Post-event settlement discount sweeper. Detects officially concluded Polymarket events awaiting UMA oracle finality.",
       "type": "http",
       "accepts": [
         {
@@ -79,7 +65,7 @@
     },
     {
       "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-leadlock-tracker",
-      "description": "Lead-lock momentum tracker for live in-play sports events and definitive lead milestones with guaranteed threshold pricing.",
+      "description": "Lead-lock momentum tracker for live in-play sports events and definitive lead milestones with threshold pricing.",
       "type": "http",
       "accepts": [
         {
@@ -93,7 +79,7 @@
     },
     {
       "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-short-longshot-feed",
-      "description": "Shorts bloated underdog longshots by sweeping high-certainty NO shares (> 95%) with structured FOK taker liquidity checks.",
+      "description": "Shorts bloated underdog longshots by sweeping high-certainty NO shares (> 95%) with structured liquidity checks.",
       "type": "http",
       "accepts": [
         {
@@ -102,40 +88,12 @@
           "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
           "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
           "amount": "10000"
-        }
-      ]
-    },
-    {
-      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/base-token-check",
-      "description": "Fast Base token security & liquidity scanner. Checks DexScreener pair data, FDV, volume, liquidity, and basic risk indicators.",
-      "type": "http",
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
-          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
-          "amount": "5000"
-        }
-      ]
-    },
-    {
-      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/hyperliquid-funding-radar",
-      "description": "Realtime Hyperliquid perpetual funding rates, basis spreads, and open interest scanner for delta-neutral arbitrage.",
-      "type": "http",
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
-          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
-          "amount": "5000"
         }
       ]
     },
     {
       "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-negrisk-cross-arb",
-      "description": "NegRisk intra-event and cross-event arbitrage scanner. Scans overpriced NO baskets and underpriced YES baskets with CLOB depth filtering.",
+      "description": "NegRisk intra-event and cross-event arbitrage scanner. Scans overpriced NO baskets and underpriced YES baskets.",
       "type": "http",
       "accepts": [
         {
@@ -148,8 +106,8 @@
       ]
     },
     {
-      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-edge-divergence",
-      "description": "Real-time quantitative divergence engine. Compares crowd prediction market odds against external consensus with sized trading signals.",
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-oracle-arb-sniper",
+      "description": "Live UMA oracle dispute window & post-settlement gap sweeper. Emits verified winner conditionId and currentAsk.",
       "type": "http",
       "accepts": [
         {
@@ -162,8 +120,8 @@
       ]
     },
     {
-      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/euronext-turnaround",
-      "description": "Euronext Amsterdam turnaround & deep-distress stock scanner. Calculates support zones, risk/reward tranches and technical indicators.",
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-weather-consensus",
+      "description": "Realtime meteorological consensus & Polymarket weather bracket pricer (GFS, Open-Meteo) for high-probability NO brackets.",
       "type": "http",
       "accepts": [
         {
@@ -171,13 +129,13 @@
           "network": "eip155:8453",
           "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
           "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
-          "amount": "20000"
+          "amount": "5000"
         }
       ]
     },
     {
-      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/clean-web-extract",
-      "description": "Extracts clean, readable text & metadata from web pages. Strips ads, scripts, tags, and boilerplates for AI models.",
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-alpha-snapshot",
+      "description": "Real-time snapshot of top active Polymarket markets by volume with CLOB depth, spread checks, and execution guidance.",
       "type": "http",
       "accepts": [
         {
@@ -185,7 +143,49 @@
           "network": "eip155:8453",
           "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
           "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
-          "amount": "3000"
+          "amount": "5000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-breaking-resolution-feed",
+      "description": "Official breaking resolution feed for Polymarket settlements (AP, NOAA, BLS) with confidence scores.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "2000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/base-gas-oracle",
+      "description": "Ultra-fast Base L2 gas fee predictor & EIP-1559 congestion oracle for high-frequency trading & autonomous agents.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "1000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/discovery-ping",
+      "description": "Health telemetry, sub-20ms latency benchmark, and dynamic service catalog injection on Base.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "1000"
         }
       ]
     }
