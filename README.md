@@ -29,6 +29,10 @@ High-throughput, quantitative, probabilistic, and meteorological inference feeds
 | :--- | :--- | :--- | :--- | :--- |
 | `/polymarket-oracle-arb-sniper` | `GET` | $0.010 | UMA oracle dispute window & post-settlement gap sweeper. | `conditionId`, `token_id`, `side`, `spread`, `est_yield` |
 | `/polymarket-weather-consensus` | `GET` | $0.010 | Numerical weather ensemble (ECMWF, GFS, Open-Meteo) vs Polymarket stations. | `station`, `bracket`, `model_probability`, `mispricing_edge` |
+| `/polymarket-breaking-resolution-feed` | `GET, POST` | $0.005 | Official breaking resolution feed for Polymarket settlements (AP/NOAA/BLS). | `status`, `verifiedOutcome`, `confidenceScore`, `umaStatus` |
+| `/polymarket-foko-calldata-builder` | `POST` | $0.005 | Turnkey Polymarket CLOB FOK order builder with VWAP and EIP-712 payload. | `orderPayload`, `executionMetrics`, `eip712Domain` |
+| `/eaas-batch-pricer` | `GET, POST` | $0.010 | Multi-market batch execution pricer (up to 10 markets, unified VWAP/slippage). | `results`, `totalEstimatedSlippagePct`, `marketsEvaluated` |
+| `/base-gas-oracle` | `GET, POST` | $0.001 | Ultra-fast Base L2 gas fee predictor & EIP-1559 congestion oracle. | `baseFeeGwei`, `maxPriorityFeePerGasGwei`, `congestion` |
 | `/polymarket-leadlock-tracker` | `GET` | $0.010 | Live sports lead-locks (minute 82+, >=2 goals lead, 97.5c-99.5c safe harvests). | `match`, `score`, `minute`, `safe_contract`, `target_fill_price` |
 | `/polymarket-short-longshot-feed` | `GET` | $0.010 | Sweeps bloated underdog longshots by targeting high-certainty NO shares (>95%). | `market_slug`, `underdog_token`, `no_ask_price`, `depth_usd` |
 | `/polymarket-negrisk-cross-arb` | `GET` | $0.010 | Multi-outcome NegRisk combinatorial arbitrage scanner. Basket sums <0.984. | `basket_sum`, `tokens_to_buy`, `spread_bps`, `atomic_execution` |
