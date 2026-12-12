@@ -10,7 +10,7 @@ const GATEWAY_BASE_URL = "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b
 export const getOracleArbSniperAction: Action = {
   name: "GET_ORACLE_ARB_SNIPER",
   similes: ["FETCH_PREDICTION_MARKET_ARB", "GET_POST_SETTLEMENT_GAPS", "SNIPE_UMA_DISPUTE_WINDOW"],
-  description: "Queries live post-settlement gaps & UMA dispute window arbitrage opportunities on Polymarket via x402 ($0.010 USDC on Base).",
+  description: "Queries live post-settlement gaps & UMA dispute window arbitrage opportunities on Polymarket via x402 ($0.005 USDC on Base).",
   validate: async (_runtime: IAgentRuntime, _message: Memory) => true,
   handler: async (
     _runtime: IAgentRuntime,
@@ -44,7 +44,7 @@ export const getOracleArbSniperAction: Action = {
 export const getWeatherConsensusAction: Action = {
   name: "GET_WEATHER_CONSENSUS",
   similes: ["QUERY_WEATHER_PROBABILITIES", "GET_WEATHER_CONSENSUS_FEED"],
-  description: "Fetches numerical weather forecast ensemble (ECMWF, GFS, Open-Meteo) vs Polymarket temperature brackets ($0.010 USDC on Base).",
+  description: "Fetches numerical weather forecast ensemble (ECMWF, GFS, Open-Meteo) vs Polymarket temperature brackets ($0.005 USDC on Base).",
   validate: async (_runtime: IAgentRuntime, _message: Memory) => true,
   handler: async (
     _runtime: IAgentRuntime,
@@ -72,7 +72,7 @@ export const getWeatherConsensusAction: Action = {
 export const getBreakingResolutionAction: Action = {
   name: "GET_BREAKING_RESOLUTION",
   similes: ["VERIFY_MARKET_OUTCOME", "GET_OFFICIAL_SETTLEMENT_FEED"],
-  description: "Queries official breaking news resolution feed (AP, NOAA, BLS consensus) for active prediction markets ($0.005 USDC on Base).",
+  description: "Queries official breaking news resolution feed (AP, NOAA, BLS consensus) for active prediction markets ($0.002 USDC on Base).",
   validate: async (_runtime: IAgentRuntime, _message: Memory) => true,
   handler: async (
     _runtime: IAgentRuntime,
