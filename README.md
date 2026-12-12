@@ -19,7 +19,7 @@ High-throughput, quantitative, probabilistic, and meteorological inference feeds
 ---
 
 ## Repository Topics & Taxonomy
-`x402` · `prediction-markets` · `polymarket` · `base` · `agentic-web3` · `ai-agents` · `mcp-server` · `coinbase-agentkit` · `arbitrage` · `hyperliquid` · `weather-consensus` · `kalshi` · `automated-trading`
+`x402` · `prediction-markets` · `polymarket` · `base` · `agentic-web3` · `ai-agents` · `mcp-server` · `coinbase-agentkit` · `elizaos` · `arbitrage` · `hyperliquid` · `weather-consensus` · `kalshi` · `automated-trading`
 
 ---
 
@@ -42,6 +42,36 @@ High-throughput, quantitative, probabilistic, and meteorological inference feeds
 | `/euronext-turnaround` | `GET` | $0.020 | Euronext turnaround & deep-distress stock scanner with technical support zones. | `ticker`, `last_price`, `rsi_14`, `support_level`, `thesis` |
 | `/clean-web-extract` | `POST` | $0.003 | Clean, boilerplate-free text extraction from any webpage for LLM tokens. | `url`, `cleaned_markdown`, `token_count_saved` |
 | `/discovery-ping` | `GET` | $0.001 | Health, sub-20ms latency telemetry, and dynamic service catalog injection. | `status`, `latencyMs`, `supportedFeeds`, `manifestUrl` |
+
+---
+
+## Agent Framework Integrations
+
+### 1. ElizaOS Plugin
+Direct integration for ElizaOS runtimes:
+```typescript
+import { papertrailEaasPlugin } from "./src/elizaosPlugin";
+
+// Add to your ElizaOS agent character definition
+const character = {
+  name: "PaperTrailAlphaAgent",
+  plugins: [papertrailEaasPlugin],
+  // ...
+};
+```
+Source: [`src/elizaosPlugin.ts`](./src/elizaosPlugin.ts)
+
+### 2. Coinbase AgentKit Action Provider
+Turnkey Action Provider for LangChain, Autogen, or standalone AgentKit agents on Base:
+```typescript
+import { AgentKit } from "@coinbase/agentkit";
+import { papertrailEaasActionProvider } from "./src/agentkitActionProvider";
+
+const agentKit = await AgentKit.from({
+  actionProviders: [papertrailEaasActionProvider()]
+});
+```
+Source: [`src/agentkitActionProvider.ts`](./src/agentkitActionProvider.ts)
 
 ---
 
@@ -116,8 +146,9 @@ Add to your `mcp-config.json` (Claude Desktop, Cursor, Cline):
 
 ---
 
-## Autonomous Discovery Specifications
+## Autonomous Discovery & Directory Submissions
 
+- **Directory Submissions & Ecosystem PR Templates**: [`SUBMISSIONS.md`](./SUBMISSIONS.md)
 - **Machine Instructions / AI Crawler Index**: [`llms.txt`](./llms.txt)
 - **OpenAPI 3.1 Spec**: [`openapi.json`](./openapi.json)
 - **x402 Registry Manifest**: [`x402-manifest.json`](./x402-manifest.json)
