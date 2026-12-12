@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/mcp-config.json",
+  "mcpServers": {
+    "papertrail_eaas": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@bankr/x402-mcp-client",
+        "--gateway",
+        "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73"
+      ],
+      "env": {
+        "X402_NETWORK": "base",
+        "X402_PAYMENT_WALLET": "0xd310be91d846249f2640aeeda580b3a3b2224e73"
+      }
+    }
+  }
+}
