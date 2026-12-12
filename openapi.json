@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PaperTrail HQ x402 Agentic Data Feeds",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Specialized quantitative, probabilistic, and meteorological inference feeds for autonomous agents on Base via x402 micro-transactions.",
     "contact": {
       "name": "PaperTrail HQ",
@@ -33,6 +33,63 @@
         "responses": {
           "200": { "description": "Weather consensus data with >99% probability NO brackets" },
           "402": { "description": "Payment Required (0.010 USDC on Base)" }
+        }
+      }
+    },
+    "/polymarket-breaking-resolution-feed": {
+      "get": {
+        "summary": "Official Breaking Resolution Feed",
+        "description": "Returns verified outcome, authoritative source (AP/NOAA/BLS), and settlement confidence for fast discount sweeps.",
+        "responses": {
+          "200": { "description": "Verified outcome and settlement status" },
+          "402": { "description": "Payment Required (0.005 USDC on Base)" }
+        }
+      }
+    },
+    "/polymarket-foko-calldata-builder": {
+      "post": {
+        "summary": "Polymarket CLOB FOK Calldata Builder",
+        "description": "Pre-calculates exact shares, worst-case slippage, and ready-to-sign EIP-712 order structures.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tokenId": { "type": "string" },
+                  "side": { "type": "string", "enum": ["BUY", "SELL"] },
+                  "amountUsd": { "type": "number" },
+                  "maxSlippagePct": { "type": "number" }
+                },
+                "required": ["tokenId", "side", "amountUsd"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "EIP-712 order calldata and VWAP execution metrics" },
+          "402": { "description": "Payment Required (0.005 USDC on Base)" }
+        }
+      }
+    },
+    "/eaas-batch-pricer": {
+      "get": {
+        "summary": "Multi-Market Batch Execution & Slippage Pricer",
+        "description": "Calculates unified VWAP fill prices, orderbook depth and slippage for up to 10 markets in 1 call.",
+        "responses": {
+          "200": { "description": "Batch execution simulation results" },
+          "402": { "description": "Payment Required (0.010 USDC on Base)" }
+        }
+      }
+    },
+    "/base-gas-oracle": {
+      "get": {
+        "summary": "Base L2 Gas & Congestion Oracle",
+        "description": "Returns real-time baseFee, priorityFee recommendations, and congestion tier in sub-10ms.",
+        "responses": {
+          "200": { "description": "Recommended gas fees and blob metrics" },
+          "402": { "description": "Payment Required (0.001 USDC on Base)" }
         }
       }
     },
@@ -90,20 +147,6 @@
       "post": {
         "summary": "Base Token Security & Liquidity Scanner",
         "description": "Checks DexScreener pair data, FDV, volume, liquidity, and basic risk indicators.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "token": { "type": "string", "example": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913" }
-                },
-                "required": ["token"]
-              }
-            }
-          }
-        },
         "responses": {
           "200": { "description": "Token risk and liquidity score" },
           "402": { "description": "Payment Required (0.005 USDC on Base)" }
@@ -124,20 +167,6 @@
       "post": {
         "summary": "Clean Web Text & Metadata Extraction",
         "description": "Strips boilerplate, ads, and HTML noise for AI token efficiency.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "url": { "type": "string", "example": "https://example.com" }
-                },
-                "required": ["url"]
-              }
-            }
-          }
-        },
         "responses": {
           "200": { "description": "Extracted readable content" },
           "402": { "description": "Payment Required (0.003 USDC on Base)" }
