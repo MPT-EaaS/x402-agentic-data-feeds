@@ -1,0 +1,48 @@
+# PaperTrail HQ — Agentic Inference & Market Consensus Gateway
+> Specialized quantitative, probabilistic, and meteorological inference feeds for autonomous agents on Base via x402 micro-transactions.
+
+Provider: PaperTrail HQ
+Provider Wallet: 0xd310be91d846249f2640aeeda580b3a3b2224e73
+Network: Base (Chain ID 8453)
+Settlement Asset: USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)
+Protocol: x402 HTTP micropayments (ERC-3009 / EIP-712 auth)
+Gateway URL: https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/
+
+## Specialized Inference & Alpha Endpoints
+- /polymarket-oracle-arb-sniper: $0.010 USDC
+  Inference Type: Post-Settlement & Oracle Dispute Lag Predictor.
+  Outputs: Official event outcome verification before UMA dispute window closure for 0.5%-1.5% settlement yield.
+- /polymarket-weather-consensus: $0.010 USDC
+  Inference Type: Numerical Weather Prediction Ensemble vs ASOS Settlement Stations.
+  Outputs: Statistical certainty, ensemble spread (ECMWF, GFS, Open-Meteo), calibrated NO-bracket edge.
+- /polymarket-leadlock-tracker: $0.010 USDC
+  Inference Type: In-Play Sports Win Probability & Lead-Lock Momentum Model.
+  Outputs: Minute 82+ live match tracking, >=2 goals lead, 97.5c-99.5c resolution harvesting targets.
+- /polymarket-short-longshot-feed: $0.010 USDC
+  Inference Type: Overpriced Underdog Short Sweeper.
+  Outputs: High-certainty NO shares (>95%) with structured FOK taker liquidity checks.
+- /polymarket-negrisk-cross-arb: $0.010 USDC
+  Inference Type: Multi-Outcome NegRisk Combinatorial Arbitrage Engine.
+  Outputs: Implied probability basket sums (<0.984), atomic FOK taker sizing, risk-free split/merge calldata.
+- /polymarket-edge-divergence: $0.005 USDC
+  Inference Type: Real-time Quantitative Divergence Engine.
+  Outputs: Probability delta between fundamental models and live crowd orderbook pricing.
+- /hyperliquid-funding-radar: $0.005 USDC
+  Inference Type: Delta-Neutral Cash-and-Carry Basis & Funding Predictor.
+  Outputs: Real-time funding rates, spot-perp basis spreads, APY projections, and trend-reversal alerts.
+- /base-token-check: $0.005 USDC
+  Inference Type: Base Token Security & Liquidity Scanner.
+  Outputs: Pair data, FDV, volume, liquidity, honeypot and risk indicators.
+- /euronext-turnaround: $0.020 USDC
+  Inference Type: Euronext Amsterdam Turnaround & Distress Scanner.
+  Outputs: Support zones, risk/reward tranches, technical indicators.
+- /clean-web-extract: $0.003 USDC
+  Inference Type: LLM Text & Metadata Extraction.
+  Outputs: Stripped clean text, token-optimized reading format.
+
+## Machine Integration
+Standard HTTP headers for automated agent execution:
+- X-Payment-Chain: 8453
+- X-Payment-Token: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+Manifest: /x402-manifest.json
+MCP Tool Manifest: /mcp-config.json
