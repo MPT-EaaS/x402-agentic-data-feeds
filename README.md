@@ -3,11 +3,12 @@
 [![x402 Protocol](https://img.shields.io/badge/protocol-x402%20v2-blue.svg)](https://x402.org)
 [![Network: Base](https://img.shields.io/badge/network-Base%20(8453)-0052FF.svg)](https://base.org)
 [![Asset: USDC](https://img.shields.io/badge/asset-USDC-2775CA.svg)](https://basescan.org/token/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)
+[![AWS AgentCore](https://img.shields.io/badge/AWS-Bedrock%20AgentCore-FF9900.svg)](https://aws.amazon.com/bedrock)
 [![MCP Compliant](https://img.shields.io/badge/MCP-2024--11--05-green.svg)](./mcp-config.json)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-orange.svg)](./openapi.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-High-throughput, quantitative, probabilistic, and meteorological inference feeds engineered specifically for autonomous on-chain agents on Base via x402 HTTP micropayments.
+High-throughput, quantitative, probabilistic, and meteorological inference feeds engineered specifically for autonomous on-chain agents on Base via x402 HTTP micropayments. Ready for AWS Bedrock AgentCore, Coinbase AgentKit, and ElizaOS.
 
 - **Gateway Base URL**: `https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/`
 - **Network**: Base Mainnet (`eip155:8453`)
@@ -19,7 +20,7 @@ High-throughput, quantitative, probabilistic, and meteorological inference feeds
 ---
 
 ## Repository Topics & Taxonomy
-`x402` · `prediction-markets` · `polymarket` · `base` · `agentic-web3` · `ai-agents` · `mcp-server` · `coinbase-agentkit` · `elizaos` · `arbitrage` · `hyperliquid` · `weather-consensus` · `kalshi` · `automated-trading`
+`x402` · `aws-bedrock` · `agentcore` · `coinbase-bazaar` · `prediction-markets` · `polymarket` · `base` · `agentic-web3` · `ai-agents` · `mcp-server` · `coinbase-agentkit` · `elizaos` · `arbitrage` · `weather-consensus` · `automated-trading`
 
 ---
 
@@ -27,12 +28,12 @@ High-throughput, quantitative, probabilistic, and meteorological inference feeds
 
 | Endpoint | Method | Price (USDC) | Description | Primary Output |
 | :--- | :--- | :--- | :--- | :--- |
-| `/polymarket-oracle-arb-sniper` | `GET` | $0.010 | UMA oracle dispute window & post-settlement gap sweeper. | `conditionId`, `token_id`, `side`, `spread`, `est_yield` |
-| `/polymarket-weather-consensus` | `GET` | $0.010 | Numerical weather ensemble (ECMWF, GFS, Open-Meteo) vs Polymarket stations. | `station`, `bracket`, `model_probability`, `mispricing_edge` |
-| `/polymarket-breaking-resolution-feed` | `GET, POST` | $0.005 | Official breaking resolution feed for Polymarket settlements (AP/NOAA/BLS). | `status`, `verifiedOutcome`, `confidenceScore`, `umaStatus` |
+| `/polymarket-oracle-arb-sniper` | `GET, POST` | $0.005 | UMA oracle dispute window & post-settlement gap sweeper. | `conditionId`, `activeOpportunitiesCount`, `opportunities` |
+| `/polymarket-weather-consensus` | `GET, POST` | $0.005 | Numerical weather ensemble (GFS, Open-Meteo) vs Polymarket stations. | `city`, `timestamp`, `data` (safe brackets) |
+| `/polymarket-breaking-resolution-feed` | `GET, POST` | $0.002 | Official breaking resolution feed for Polymarket settlements (AP/NOAA/BLS). | `status`, `verifiedOutcome`, `confidenceScore`, `umaStatus` |
+| `/base-gas-oracle` | `GET, POST` | $0.001 | Ultra-fast Base L2 gas fee predictor & EIP-1559 congestion oracle. | `baseFeeGwei`, `maxPriorityFeePerGasGwei`, `congestion` |
 | `/polymarket-foko-calldata-builder` | `POST` | $0.005 | Turnkey Polymarket CLOB FOK order builder with VWAP and EIP-712 payload. | `orderPayload`, `executionMetrics`, `eip712Domain` |
 | `/eaas-batch-pricer` | `GET, POST` | $0.010 | Multi-market batch execution pricer (up to 10 markets, unified VWAP/slippage). | `results`, `totalEstimatedSlippagePct`, `marketsEvaluated` |
-| `/base-gas-oracle` | `GET, POST` | $0.001 | Ultra-fast Base L2 gas fee predictor & EIP-1559 congestion oracle. | `baseFeeGwei`, `maxPriorityFeePerGasGwei`, `congestion` |
 | `/polymarket-leadlock-tracker` | `GET` | $0.010 | Live sports lead-locks (minute 82+, >=2 goals lead, 97.5c-99.5c safe harvests). | `match`, `score`, `minute`, `safe_contract`, `target_fill_price` |
 | `/polymarket-short-longshot-feed` | `GET` | $0.010 | Sweeps bloated underdog longshots by targeting high-certainty NO shares (>95%). | `market_slug`, `underdog_token`, `no_ask_price`, `depth_usd` |
 | `/polymarket-negrisk-cross-arb` | `GET` | $0.010 | Multi-outcome NegRisk combinatorial arbitrage scanner. Basket sums <0.984. | `basket_sum`, `tokens_to_buy`, `spread_bps`, `atomic_execution` |
@@ -47,19 +48,21 @@ High-throughput, quantitative, probabilistic, and meteorological inference feeds
 
 ## Agent Framework Integrations
 
-### 1. ElizaOS Plugin
-Direct integration for ElizaOS runtimes:
-```typescript
-import { papertrailEaasPlugin } from "./src/elizaosPlugin";
+### 1. AWS Bedrock AgentCore & Coinbase x402 Bazaar
+AWS Bedrock AgentCore agents can discover and consume PaperTrail EaaS feeds natively via Coinbase Developer Platform wallets:
+```python
+# AWS Bedrock AgentCore automatically resolves HTTP 402 loops via connected CDP Wallet
+import boto3
 
-// Add to your ElizaOS agent character definition
-const character = {
-  name: "PaperTrailAlphaAgent",
-  plugins: [papertrailEaasPlugin],
-  // ...
-};
+agent_runtime = boto3.client("bedrock-agent-runtime", region_name="us-east-1")
+
+response = agent_runtime.invoke_agent(
+    agentId="papertrail-trading-agent",
+    agentAliasId="prod",
+    sessionId="session-001",
+    inputText="Scan Polymarket oracle settlement arbitrage opportunities via PaperTrail EaaS"
+)
 ```
-Source: [`src/elizaosPlugin.ts`](./src/elizaosPlugin.ts)
 
 ### 2. Coinbase AgentKit Action Provider
 Turnkey Action Provider for LangChain, Autogen, or standalone AgentKit agents on Base:
@@ -73,6 +76,19 @@ const agentKit = await AgentKit.from({
 ```
 Source: [`src/agentkitActionProvider.ts`](./src/agentkitActionProvider.ts)
 
+### 3. ElizaOS Plugin
+Direct integration for ElizaOS runtimes:
+```typescript
+import { papertrailEaasPlugin } from "./src/elizaosPlugin";
+
+const character = {
+  name: "PaperTrailAlphaAgent",
+  plugins: [papertrailEaasPlugin],
+  // ...
+};
+```
+Source: [`src/elizaosPlugin.ts`](./src/elizaosPlugin.ts)
+
 ---
 
 ## Quickstart for Autonomous Agents
@@ -85,7 +101,7 @@ curl -i -X GET https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73
   -H "X-Payment: <SIGNED_EIP712_USDC_PAYMENT_PROOF>"
 ```
 
-### 2. Python (Coinbase AgentKit / LangChain)
+### 2. Python (Requests + x402 Challenge Loop)
 ```python
 import requests
 
@@ -101,21 +117,6 @@ if res.status_code == 402:
     # Execute query with payment
     data = requests.get(ENDPOINT, headers={"X-Payment": payment_proof}).json()
     print("Actionable Arb Opportunities:", data)
-```
-
-### 3. TypeScript (ElizaOS / Viem)
-```typescript
-import { createPublicClient, http } from "viem";
-import { base } from "viem/chains";
-
-const GATEWAY = "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/discovery-ping";
-
-async function queryDiscovery() {
-  const response = await fetch(GATEWAY);
-  const data = await response.json();
-  console.log("Active EaaS Services:", data.supportedFeeds);
-}
-queryDiscovery();
 ```
 
 ---
@@ -148,6 +149,7 @@ Add to your `mcp-config.json` (Claude Desktop, Cursor, Cline):
 
 ## Autonomous Discovery & Directory Submissions
 
+- **Coinbase x402 Bazaar / AgentCore Metadata**: [`project_x402_drop_kit.md`](./project_x402_drop_kit.md)
 - **Directory Submissions & Ecosystem PR Templates**: [`SUBMISSIONS.md`](./SUBMISSIONS.md)
 - **Machine Instructions / AI Crawler Index**: [`llms.txt`](./llms.txt)
 - **OpenAPI 3.1 Spec**: [`openapi.json`](./openapi.json)
