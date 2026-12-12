@@ -15,6 +15,18 @@ Gateway URL: https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/
 - /polymarket-weather-consensus: $0.010 USDC
   Inference Type: Numerical Weather Prediction Ensemble vs ASOS Settlement Stations.
   Outputs: Statistical certainty, ensemble spread (ECMWF, GFS, Open-Meteo), calibrated NO-bracket edge.
+- /polymarket-breaking-resolution-feed: $0.005 USDC
+  Inference Type: Official Breaking Event Resolution & Settlement Verification Feed.
+  Outputs: Verified outcome (AP/NOAA/BLS consensus), settlement timestamp, and confidence score for fast sweeps.
+- /polymarket-foko-calldata-builder: $0.005 USDC
+  Inference Type: Turnkey Polymarket CLOB FOK Calldata & VWAP Builder.
+  Outputs: Exact shares, worst-case slippage thresholds, ready-to-sign EIP-712 order structures.
+- /eaas-batch-pricer: $0.010 USDC
+  Inference Type: Multi-Market Batch Execution & Slippage Pricer.
+  Outputs: Unified VWAP fill prices, orderbook depth and slippage for up to 10 markets in 1 call.
+- /base-gas-oracle: $0.001 USDC
+  Inference Type: Ultra-fast Base L2 Gas & Priority Fee Congestion Oracle.
+  Outputs: Real-time baseFee, priorityFee recommendations, and congestion tier in sub-10ms.
 - /polymarket-leadlock-tracker: $0.010 USDC
   Inference Type: In-Play Sports Win Probability & Lead-Lock Momentum Model.
   Outputs: Minute 82+ live match tracking, >=2 goals lead, 97.5c-99.5c resolution harvesting targets.
