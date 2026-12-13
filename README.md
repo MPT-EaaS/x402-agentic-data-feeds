@@ -20,7 +20,7 @@ High-throughput, quantitative, probabilistic, and meteorological inference feeds
 ---
 
 ## Repository Topics & Taxonomy
-`x402` · `aws-bedrock` · `agentcore` · `coinbase-bazaar` · `prediction-markets` · `polymarket` · `base` · `agentic-web3` · `ai-agents` · `mcp-server` · `coinbase-agentkit` · `elizaos` · `arbitrage` · `weather-consensus` · `automated-trading` · `token-security` · `fx-arbitrage` · `aerodrome-slipstream`
+`x402` · `aws-bedrock` · `agentcore` · `coinbase-bazaar` · `prediction-markets` · `polymarket` · `base` · `agentic-web3` · `ai-agents` · `mcp-server` · `coinbase-agentkit` · `elizaos` · `arbitrage` · `weather-consensus` · `automated-trading` · `token-security` · `fx-arbitrage` · `aerodrome-slipstream` · `dex-routing` · `morpho-vaults` · `aave-liquidation`
 
 ---
 
@@ -28,6 +28,9 @@ High-throughput, quantitative, probabilistic, and meteorological inference feeds
 
 | Endpoint | Method | Price (USDC) | Description | Primary Output |
 | :--- | :--- | :--- | :--- | :--- |
+| `/base-dex-optimal-route-pricer` | `GET, POST` | $0.008 | Real-time optimal DEX routing across Aerodrome Slipstream & Uniswap V3 on Base. | `optimalVenue`, `netExecutionDifferenceBps`, `routes`, `recommendedAction` |
+| `/morpho-base-vault-radar` | `GET, POST` | $0.010 | Risk, net APY, utilization rates & deposit caps for curated Morpho vaults on Base. | `vaults`, `bestVault`, `bestNetApyPercent`, `recommendation` |
+| `/aave-base-liquidation-radar` | `GET, POST` | $0.005 | Health factor, liquidation buffer & risk monitoring for Aave V3 positions on Base. | `healthFactor`, `liquidationBufferPercent`, `riskRating`, `actionAdvice` |
 | `/base-token-security-audit` | `GET, POST` | $0.010 | Real-time token security firewall on Base (honeypots, buy/sell tax, LP locks, top-5 holders, proxy risk). | `tokenAddress`, `riskRating`, `isHoneypot`, `buyTaxPct`, `sellTaxPct`, `riskFlags`, `recommendation` |
 | `/base-fx-parity-radar` | `GET, POST` | $0.015 | Onchain fiat-stable (EURC/USDC) vs TradFi interbank FX parity & divergence tracker with executable routes. | `timestamp`, `opportunitiesCount`, `pairs` (spreadBps, arbitrageSignal, netArbYieldBps) |
 | `/aerodrome-slipstream-sentinel` | `GET, POST` | $0.008 | Aerodrome Slipstream CL pool telemetry (tick drift, in/out-of-range status, pool APR, rebalance recommendations). | `pair`, `currentPriceUsd`, `rangeStatus`, `distanceToLowerPct`, `distanceToUpperPct`, `actionRecommendation` |
