@@ -8,6 +8,48 @@
   },
   "resources": [
     {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/base-token-security-audit",
+      "description": "Real-time token security firewall on Base (honeypots, buy/sell tax, LP locks, top-5 holders, proxy risk).",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "10000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/base-fx-parity-radar",
+      "description": "Onchain fiat-stable (EURC/USDC) vs TradFi interbank FX parity & divergence tracker with executable routes.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "15000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/aerodrome-slipstream-sentinel",
+      "description": "Aerodrome Slipstream CL pool telemetry (tick drift, in/out-of-range status, pool APR, rebalance recommendations).",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "8000"
+        }
+      ]
+    },
+    {
       "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-kalshi-spread",
       "description": "Cross-venue arbitrage scanner comparing Polymarket and Kalshi orderbooks with executable FOK taker instructions.",
       "type": "http",
