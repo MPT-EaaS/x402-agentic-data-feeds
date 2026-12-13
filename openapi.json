@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PaperTrail HQ x402 Agentic Data Feeds",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "Specialized quantitative, probabilistic, and meteorological inference feeds for autonomous agents on Base via x402 micro-transactions.",
     "contact": {
       "name": "PaperTrail HQ",
@@ -16,6 +16,44 @@
     }
   ],
   "paths": {
+    "/base-dex-optimal-route-pricer": {
+      "get": {
+        "summary": "Real-Time Optimal DEX Routing on Base",
+        "description": "Cross-DEX routing simulation across Aerodrome Slipstream and Uniswap V3 on Base. Computes slippage, fee tiers, and net cost difference in bps.",
+        "responses": {
+          "200": { "description": "Optimal venue, cost diff in bps, and venue routes" },
+          "402": { "description": "Payment Required (0.008 USDC on Base)" }
+        }
+      },
+      "post": {
+        "summary": "Optimal DEX Routing (Custom Size)",
+        "description": "Calculate exact execution slippage and route for custom tokens and amounts in USD.",
+        "responses": {
+          "200": { "description": "Routing simulation results" },
+          "402": { "description": "Payment Required (0.008 USDC on Base)" }
+        }
+      }
+    },
+    "/morpho-base-vault-radar": {
+      "get": {
+        "summary": "Morpho Base Vault Yield & Risk Radar",
+        "description": "Curated Morpho vaults on Base (Steakhouse, Gauntlet) tracking live net APYs, utilization rates, and deposit caps.",
+        "responses": {
+          "200": { "description": "Vault rankings, best risk-adjusted yield, and recommendations" },
+          "402": { "description": "Payment Required (0.010 USDC on Base)" }
+        }
+      }
+    },
+    "/aave-base-liquidation-radar": {
+      "get": {
+        "summary": "Aave V3 Base Liquidation & Health Factor Sentinel",
+        "description": "Health factor, liquidation buffer, and risk monitoring for Aave V3 positions on Base.",
+        "responses": {
+          "200": { "description": "Health factor, liquidation buffer percentage, and risk rating" },
+          "402": { "description": "Payment Required (0.005 USDC on Base)" }
+        }
+      }
+    },
     "/base-token-security-audit": {
       "get": {
         "summary": "Real-Time Token Security Firewall on Base",
