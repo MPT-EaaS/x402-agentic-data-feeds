@@ -8,6 +8,48 @@
   },
   "resources": [
     {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/base-dex-optimal-route-pricer",
+      "description": "Real-time optimal DEX swap routing across Aerodrome Slipstream and Uniswap V3 on Base.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "8000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/morpho-base-vault-radar",
+      "description": "Risk, net APY, utilization rates, and deposit caps for curated Morpho vaults on Base.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "10000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/aave-base-liquidation-radar",
+      "description": "Live health factor, liquidation buffer, borrow APR, and supply utilization monitoring for Aave V3 on Base.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "5000"
+        }
+      ]
+    },
+    {
       "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/base-token-security-audit",
       "description": "Real-time token security firewall on Base (honeypots, buy/sell tax, LP locks, top-5 holders, proxy risk).",
       "type": "http",
