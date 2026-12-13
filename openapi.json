@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PaperTrail HQ x402 Agentic Data Feeds",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Specialized quantitative, probabilistic, and meteorological inference feeds for autonomous agents on Base via x402 micro-transactions.",
     "contact": {
       "name": "PaperTrail HQ",
@@ -16,6 +16,44 @@
     }
   ],
   "paths": {
+    "/base-token-security-audit": {
+      "get": {
+        "summary": "Real-Time Token Security Firewall on Base",
+        "description": "Pre-swap safety check evaluating honeypots, buy/sell taxes, LP burn/lock status, top-5 holder concentration, and proxy risk.",
+        "responses": {
+          "200": { "description": "Token risk rating (SAFE, CAUTION, DANGEROUS) and machine-actionable flags" },
+          "402": { "description": "Payment Required (0.010 USDC on Base)" }
+        }
+      },
+      "post": {
+        "summary": "Token Security Audit (JSON Body)",
+        "description": "Post request containing token address in body for security analysis.",
+        "responses": {
+          "200": { "description": "Token risk analysis payload" },
+          "402": { "description": "Payment Required (0.010 USDC on Base)" }
+        }
+      }
+    },
+    "/base-fx-parity-radar": {
+      "get": {
+        "summary": "Onchain Fiat-Stable vs TradFi FX Parity & Basis Radar",
+        "description": "Live comparison of Base DEX EURC/USDC pools against interbank TradFi FX rates with divergence in bps and executable routes.",
+        "responses": {
+          "200": { "description": "Divergence in bps, net arbitrage yield, and direction" },
+          "402": { "description": "Payment Required (0.015 USDC on Base)" }
+        }
+      }
+    },
+    "/aerodrome-slipstream-sentinel": {
+      "get": {
+        "summary": "Aerodrome Slipstream CL Position Sentinel",
+        "description": "Concentrated liquidity pool telemetry, tick drift, in/out-of-range alerts, and rebalance action recommendations.",
+        "responses": {
+          "200": { "description": "Range status, distance to bounds, and action recommendation" },
+          "402": { "description": "Payment Required (0.008 USDC on Base)" }
+        }
+      }
+    },
     "/polymarket-oracle-arb-sniper": {
       "get": {
         "summary": "Oracle Dispute Window & Post-Settlement Gap Sweeper",
