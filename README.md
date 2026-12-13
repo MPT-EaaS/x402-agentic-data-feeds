@@ -20,7 +20,7 @@ High-throughput, quantitative, probabilistic, and meteorological inference feeds
 ---
 
 ## Repository Topics & Taxonomy
-`x402` · `aws-bedrock` · `agentcore` · `coinbase-bazaar` · `prediction-markets` · `polymarket` · `base` · `agentic-web3` · `ai-agents` · `mcp-server` · `coinbase-agentkit` · `elizaos` · `arbitrage` · `weather-consensus` · `automated-trading`
+`x402` · `aws-bedrock` · `agentcore` · `coinbase-bazaar` · `prediction-markets` · `polymarket` · `base` · `agentic-web3` · `ai-agents` · `mcp-server` · `coinbase-agentkit` · `elizaos` · `arbitrage` · `weather-consensus` · `automated-trading` · `token-security` · `fx-arbitrage` · `aerodrome-slipstream`
 
 ---
 
@@ -28,6 +28,9 @@ High-throughput, quantitative, probabilistic, and meteorological inference feeds
 
 | Endpoint | Method | Price (USDC) | Description | Primary Output |
 | :--- | :--- | :--- | :--- | :--- |
+| `/base-token-security-audit` | `GET, POST` | $0.010 | Real-time token security firewall on Base (honeypots, buy/sell tax, LP locks, top-5 holders, proxy risk). | `tokenAddress`, `riskRating`, `isHoneypot`, `buyTaxPct`, `sellTaxPct`, `riskFlags`, `recommendation` |
+| `/base-fx-parity-radar` | `GET, POST` | $0.015 | Onchain fiat-stable (EURC/USDC) vs TradFi interbank FX parity & divergence tracker with executable routes. | `timestamp`, `opportunitiesCount`, `pairs` (spreadBps, arbitrageSignal, netArbYieldBps) |
+| `/aerodrome-slipstream-sentinel` | `GET, POST` | $0.008 | Aerodrome Slipstream CL pool telemetry (tick drift, in/out-of-range status, pool APR, rebalance recommendations). | `pair`, `currentPriceUsd`, `rangeStatus`, `distanceToLowerPct`, `distanceToUpperPct`, `actionRecommendation` |
 | `/polymarket-oracle-arb-sniper` | `GET, POST` | $0.005 | UMA oracle dispute window & post-settlement gap sweeper. | `conditionId`, `activeOpportunitiesCount`, `opportunities` |
 | `/polymarket-weather-consensus` | `GET, POST` | $0.005 | Numerical weather ensemble (GFS, Open-Meteo) vs Polymarket stations. | `city`, `timestamp`, `data` (safe brackets) |
 | `/polymarket-breaking-resolution-feed` | `GET, POST` | $0.002 | Official breaking resolution feed for Polymarket settlements (AP/NOAA/BLS). | `status`, `verifiedOutcome`, `confidenceScore`, `umaStatus` |
