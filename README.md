@@ -82,18 +82,37 @@ const agentKit = await AgentKit.from({
 ```
 Source: [`src/agentkitActionProvider.ts`](./src/agentkitActionProvider.ts)
 
-### 3. ElizaOS Plugin
-Direct integration for ElizaOS runtimes:
-```typescript
-import { papertrailEaasPlugin } from "./src/elizaosPlugin";
-
-const character = {
-  name: "PaperTrailAlphaAgent",
-  plugins: [papertrailEaasPlugin],
-  // ...
-};
+### 3. ElizaOS Turnkey Character & Plugin
+Run a fully autonomous alpha agent in one command using the pre-configured character:
+```bash
+# Launch PaperTrailAlpha agent with ElizaOS
+pnpm start --characters characters/papertrail.character.json
 ```
-Source: [`src/elizaosPlugin.ts`](./src/elizaosPlugin.ts)
+- Character configuration: [`characters/papertrail.character.json`](./characters/papertrail.character.json)
+- Plugin source: [`src/elizaosPlugin.ts`](./src/elizaosPlugin.ts)
+
+---
+
+## HTTP 402 Payment Challenge & Preview Structure
+
+Every endpoint responds with standard `HTTP 402 Payment Required` until paid, including challenge headers and a live data preview payload so agents can verify data quality before paying:
+
+```json
+{
+  "error": "Payment required",
+  "amount": "0.005",
+  "token": "USDC",
+  "network": "eip155:8453",
+  "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+  "samplePreview": {
+    "status": "sample_data",
+    "verifiedOutcome": "Arsenal Win",
+    "impliedCertainty": 0.998,
+    "confidenceScore": 0.998,
+    "previewNote": "Full live telemetry, contract IDs and calldata unlocked upon payment verification"
+  }
+}
+```
 
 ---
 
