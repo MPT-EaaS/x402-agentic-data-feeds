@@ -157,7 +157,7 @@
           "network": "eip155:8453",
           "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
           "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
-          "amount": "10000"
+          "amount": "1000"
         }
       ]
     },
@@ -171,7 +171,7 @@
           "network": "eip155:8453",
           "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
           "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
-          "amount": "10000"
+          "amount": "1000"
         }
       ]
     },
@@ -213,7 +213,7 @@
           "network": "eip155:8453",
           "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
           "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
-          "amount": "5000"
+          "amount": "1000"
         }
       ]
     },
@@ -262,6 +262,90 @@
     {
       "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/discovery-ping",
       "description": "Health telemetry, sub-20ms latency benchmark, and dynamic service catalog injection on Base.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "1000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/base-tokenized-equity-tape",
+      "description": "Real-time Coinbase tokenized equities onchain vs TradFi cash tape on Base, basis spread in bps, pool depth, and off-market arb indicators.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "5000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/aave-loan-stress-rescue-pricer",
+      "description": "Aave & Morpho Base loan health stress-tester: calculates oracle vs DEX off-hours liquidation risk and exact repay/collateral delta to restore health >= 1.20.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "5000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/polymarket-dispute-pricer",
+      "description": "Analyzes Polymarket resolution dispute risks, UMA oracle challenge windows, and pricing gaps ahead of settlement.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "10000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/papertrail-alpha-quant-engine",
+      "description": "Autonomous Quantitative Reasoning Engine for Prediction Markets & EVM Arbitrage. Evaluates weather consensus, settlement lag, NegRisk baskets, and Basis spreads with deterministic mathematical rules.",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "5000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/papertrail-mcp-gateway",
+      "description": "PaperTrail Remote MCP Gateway — Model Context Protocol endpoint for AI agents (Claude Desktop, Cursor, LangChain).",
+      "type": "http",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0xd310be91d846249f2640aeeda580b3a3b2224e73",
+          "amount": "1000"
+        }
+      ]
+    },
+    {
+      "url": "https://x402.bankr.bot/0xd310be91d846249f2640aeeda580b3a3b2224e73/base-fx-arb-sentinel",
+      "description": "Sub-second Onchain FX Arbitrage & Parity Sentinel for Base (EURC/USDC, JPYC/USDC) vs TradFi & Pyth oracles.",
       "type": "http",
       "accepts": [
         {
